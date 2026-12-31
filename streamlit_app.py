@@ -17,7 +17,7 @@ st.caption("Simulated 50-tree data until real tapping logs are connected.")
 col1, col2, col3 = st.columns(3)
 selected_tree = col1.selectbox("Tree ID", trees)
 start_date = col2.date_input("First planned tapping date")
-horizon_days = col3.slider("Forecast window (days)", min_value=7, max_value=14, value=14)
+horizon_days = col3.slider("Forecast window (days)", min_value=1, max_value=14, value=1)
 rest_days = st.number_input("Days since previous tapping", min_value=1, max_value=14, value=2)
 
 dates = pd.date_range(start=pd.to_datetime(start_date), periods=horizon_days, freq="D")
@@ -25,6 +25,7 @@ forecast_df = pd.DataFrame({
     "Tree ID": selected_tree,
     "Planned tapping date": dates.strftime("%Y-%m-%d"),
     "Rest Days": float(rest_days),
+    "Confidence Level": conf_level,
 })
 
 day_of_year = dates.dayofyear
@@ -57,6 +58,7 @@ st.dataframe(
     ]],
     use_container_width=True,
 )
+st.caption("80% range: about 8 out of 10 actual yields should fall between Lower bound (g) and Upper bound (g).")
 
 metrics = bundle.get("metrics")
 if metrics:
